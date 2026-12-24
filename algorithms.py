@@ -20,6 +20,19 @@ def fast_power_mod(base: int, exp: int, mod: int) -> int:
     Target Time Complexity: O(log exp)
     """
     # TODO (Commit 3): Implement recursive repeated squaring in O(log exp) time
+
+    if mod == 1:
+        return 0
+    if exp == 0:
+        return 1 % mod
+
+    half = fast_power_mod(base, exp // 2, mod)
+    half_sq = (half * half) % mod
+
+    if exp % 2 == 0:
+        return half_sq
+    return (half_sq * (base % mod)) % mod
+
     pass
 
 
